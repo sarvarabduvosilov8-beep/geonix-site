@@ -1,0 +1,48 @@
+{
+  "entrypoint": "worker/index.js",
+  "compatibilityDate": "2026-12-01",
+  "modules": [
+    {
+      "name": "worker/index.js",
+      "type": "esm",
+      "path": "worker/index.js"
+    },
+    {
+      "name": "worker/ai.js",
+      "type": "esm",
+      "path": "worker/ai.js"
+    },
+    {
+      "name": "worker/problemsSeed.js",
+      "type": "esm",
+      "path": "worker/problemsSeed.js"
+    },
+    {
+      "name": "worker/lessonsSeed.js",
+      "type": "esm",
+      "path": "worker/lessonsSeed.js"
+    },
+    {
+      "name": "worker/arenaAi.js",
+      "type": "esm",
+      "path": "worker/arenaAi.js"
+    },
+    {
+      "name": "worker/arenaApi.js",
+      "type": "esm",
+      "path": "worker/arenaApi.js"
+    },
+    {
+      "name": "worker/image.js",
+      "type": "esm",
+      "path": "worker/image.js"
+    },
+    {
+      "name": "worker/auth.js",
+      "type": "esm",
+      "path": "worker/auth.js"
+    }
+  ],
+  "assetsDirectory": "dist",
+  "spa": false
+}
