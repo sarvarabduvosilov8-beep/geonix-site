@@ -111,4 +111,90 @@ export default function WinterSnow() {
     let raf = 0;
     let last = performance.now();
     let lastDraw = 0;
-    const frameMs = reduce ? 50 : 33; // 
+    const frameMs = reduce ? 50 : 33; // 30 fps is smooth for slow snow and keeps the UI light
+    const draw = (now: number) => {
+      // Never compete with the Desmos studio: pause while 3D is open or while the
+      // user drags/zooms the 2D graph, and run slower on the Desmos page at rest.
+      const busy = document.body.dataset.desmosBusy === '1';
+      const heavy3d = document.body.dataset.desmos3d === '1';
+      if (busy || heavy3d) {
+        last = now;
+        lastDraw = now;
+        raf = requestAnimationFrame(draw);
+        return;
+      }
+      const effective = document.body.dataset.desmosPage === '1' ? Math.max(frameMs, 90) : frameMs;
+      if (now - lastDraw < effective) {
+        raf = requestAnimationFrame(draw);
+        return;
+      }
+      lastDraw = now;
+      const dt = Math.min(0.06, (now - last) / 1000);
+      last = now;
+      const t = now / 1000;
+      ctx.clearRect(0, 0, width, height);
+
+      for (let i = flakes.length - 1; i >= 0; i -= 1) {
+        const f = flakes[i];
+        if (f.kind === 'burst') {
+          f.life = (f.life ?? 0) - dt;
+          if (f.life <= 0) {
+            flakes.splice(i, 1);
+            continue;
+          }
+          f.vx = (f.vx ?? 0) * 0.96;
+          f.x += (f.vx ?? 0) * dt;
+          f.y += f.vy * dt;
+          f.vy += 190 * dt;
+          ctx.globalAlpha = Math.max(0, Math.min(0.9, f.life * 1.4));
+        } else {
+          const wind = Math.sin(t * 0.35 + f.phase * 0.15) * 14 + 6;
+          f.y += f.vy * dt;
+          f.x += (wind + Math.sin(t * 0.9 + f.phase) * f.sway) * dt;
+          if (f.y > height + 6) {
+            f.y = -6;
+            f.x = Math.random() * width;
+          }
+          if (f.x < -10) f.x = width + 10;
+          if (f.x > width + 10) f.x = -10;
+          ctx.globalAlpha = f.alpha;
+        }
+        const spr = f.r < 1.4 ? sprites[0] : f.r < 2.2 ? sprites[1] : f.r < 3 ? sprites[2] : sprites[3];
+        const size = spr.size * 0.62;
+        const half = size / 2;
+        ctx.drawImage(spr.c, f.x - half, f.y - half, size, size);
+      }
+      ctx.globalAlpha = 1;
+      raf = requestAnimationFrame(draw);
+    };
+    raf = requestAnimationFrame(draw);
+
+    const onVisibility = () => {
+      if (document.hidden) {
+        cancelAnimationFrame(raf);
+        raf = 0;
+      } else if (!raf) {
+        last = performance.now();
+        raf = requestAnimationFrame(draw);
+      }
+    };
+    document.addEventListener('visibilitychange', onVisibility);
+
+    return () => {
+      cancelAnimationFrame(raf);
+      window.removeEventListener('resize', onResize);
+      window.removeEventListener('pointerdown', onPointerDown);
+      document.removeEventListener('visibilitychange', onVisibility);
+    };
+  }, [settings.snow]);
+
+  if (!settings.snow) return null;
+
+  return (
+    <canvas
+      ref={canvasRef}
+      aria-hidden="true"
+      className="pointer-events-none fixed inset-0 z-[55] h-full w-full"
+    />
+  );
+}
