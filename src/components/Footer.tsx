@@ -42,4 +42,62 @@ export default function Footer() {
         <div className="flex min-w-0 flex-wrap items-center justify-between gap-x-3 gap-y-2 sm:justify-end">
           <div className="min-w-0">
             <div className="text-[8.5px] font-semibold uppercase tracking-[0.18em] text-cyan-300/60">Yaratuvchi</div>
-            <div className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[10px] leading-ti
+            <div className="mt-0.5 flex flex-wrap items-center gap-x-2.5 gap-y-1 text-[10px] leading-tight">
+              {CREATORS.map((c, i) => (
+                <span key={c.handle} className="inline-flex items-center gap-2.5">
+                  {i > 0 ? <span className="h-3 w-px bg-white/10" aria-hidden /> : null}
+                  <a
+                    href={c.instagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={`${c.name} — Instagram ${c.handle}`}
+                    className="group inline-flex items-baseline gap-1 text-slate-300 transition-colors hover:text-pink-200"
+                  >
+                    <span className="font-medium text-slate-200 group-hover:text-pink-200">{c.name}</span>
+                    <span className="text-slate-500 group-hover:text-pink-200/80">{c.handle}</span>
+                  </a>
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+            {CREATORS.map((c) => (
+              <a
+                key={c.handle}
+                href={c.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Instagram: ${c.handle}`}
+                className="group flex min-h-[44px] items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] px-2.5 py-1.5 text-slate-300 transition-colors hover:border-pink-300/40 hover:bg-pink-400/10 hover:text-pink-200"
+              >
+                <InstagramIcon />
+                <span className="text-[10.5px] font-medium">{c.handle}</span>
+              </a>
+            ))}
+            <a
+              href={TG}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Telegram: @abduvosilovs"
+              className="group flex min-h-[44px] items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] px-2.5 py-1.5 text-slate-300 transition-colors hover:border-sky-300/40 hover:bg-sky-400/10 hover:text-sky-200"
+            >
+              <TelegramIcon />
+              <span className="hidden text-[10.5px] font-medium lg:inline">@abduvosilovs</span>
+            </a>
+            <a
+              href="/qollab-quvvatlash"
+              className="flex min-h-[44px] items-center gap-1.5 rounded-xl border border-white/10 bg-white/[0.04] px-2.5 py-1.5 text-slate-300 transition-colors hover:border-cyan-300/40 hover:bg-cyan-400/10 hover:text-cyan-200"
+              aria-label="Qo‘llab-quvvatlash"
+            >
+              <span className="text-[10.5px] font-medium">Qo‘llab-quvvatlash</span>
+            </a>
+            <div className="hidden text-right text-[9.5px] leading-tight text-slate-500 sm:block">
+              <div>© {year} GEONIX</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
