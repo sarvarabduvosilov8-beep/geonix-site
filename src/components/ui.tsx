@@ -207,7 +207,4 @@ export function Segmented<T extends string>({
       ))}
     </div>
   );
-}",
-    "encoding": "utf-8"
-  }
-]
+}
